@@ -14,6 +14,8 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import heroJpg from '../../assets/images/hero_skillswap_campus_1797325613617.jpg';
+import heroWebp from '../../assets/images/hero_skillswap_campus_1797325613617.webp';
 import { MAX_ACTIVE_BOOKINGS } from '../../data/seedData';
 import {
   formatCreditCount,
@@ -108,40 +110,40 @@ export function DashboardView({
 
             {/* 3-Step How It Works Mental Model */}
             <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
                 How it works
               </p>
               <ol className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <li>
-                  <span className="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                  <span className="font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-400">
                     01. Start with 10 Credits
                   </span>
                   <p className="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">
                     Everyone begins with 10
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                     Ready to book your first session right away.
                   </p>
                 </li>
                 <li>
-                  <span className="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                  <span className="font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-400">
                     02. Book in Marketplace
                   </span>
                   <p className="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">
                     Credits held immediately
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                     Pick a peer mentor and reserve an open slot.
                   </p>
                 </li>
                 <li>
-                  <span className="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                  <span className="font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-400">
                     03. Teach in Mentor Desk
                   </span>
                   <p className="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">
                     Earn credits on completion
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                     Credits are awarded once marked Completed.
                   </p>
                 </li>
@@ -169,15 +171,22 @@ export function DashboardView({
         </div>
 
         {/* Right Hero Media Column */}
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 lg:col-span-5 dark:border-slate-800">
           {!heroImgFailed ? (
-            <img
-              src="/src/assets/images/hero_skillswap_campus_1797325613617.jpg"
-              alt="University students collaborating around a laptop and notebooks during a SkillSwap peer mentoring session"
-              referrerPolicy="no-referrer"
-              onError={() => setHeroImgFailed(true)}
-              className="h-64 w-full object-cover lg:h-full"
-            />
+            <picture>
+              <source type="image/webp" srcSet={heroWebp} />
+              <img
+                src={heroJpg}
+                alt="University students collaborating around a laptop and notebooks during a SkillSwap peer mentoring session"
+                width={880}
+                height={491}
+                fetchPriority="high"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="h-64 w-full object-cover lg:h-full"
+              />
+            </picture>
           ) : (
             <div className="flex h-64 w-full flex-col items-center justify-center bg-slate-100 p-8 text-center lg:h-full dark:bg-slate-900">
               <GraduationCap className="h-12 w-12 text-indigo-600 dark:text-indigo-400" />
@@ -189,12 +198,12 @@ export function DashboardView({
               </p>
             </div>
           )}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent p-5 text-white">
-            <p className="text-xs font-medium text-indigo-200">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-slate-950/85 px-5 py-4 text-white backdrop-blur-xs">
+            <p className="text-xs font-medium text-indigo-100">
               Active Demo Profile · {activeMember.name}
               {activeMember.rollNumber ? ` · Roll No. ${activeMember.rollNumber}` : ''}
             </p>
-            <p className="mt-0.5 text-sm font-semibold">
+            <p className="mt-0.5 text-sm font-semibold text-white">
               {activeMember.roleSummary}
             </p>
           </div>
@@ -206,21 +215,21 @@ export function DashboardView({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {/* Credits KPI */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
               <span className="text-sm font-medium">Credit Balance</span>
               <Coins className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             </div>
             <p className="mt-3 font-mono text-3xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
               {wallet.balance}
             </p>
-            <div className="mt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-2 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
               <span className="tabular-nums">
                 +{wallet.totalEarned} earned · −{wallet.totalSpent} spent
               </span>
               <button
                 type="button"
                 onClick={() => onNavigate('wallet')}
-                className="font-medium text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
+                className="-my-1 -mr-1.5 rounded-md px-1.5 py-1 font-medium text-indigo-700 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
               >
                 Ledger
               </button>
@@ -229,7 +238,7 @@ export function DashboardView({
 
           {/* XP & Level KPI */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
               <span className="text-sm font-medium">Level & Experience</span>
               <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             </div>
@@ -237,7 +246,7 @@ export function DashboardView({
               <p className="text-xl font-bold text-slate-900 dark:text-slate-100">
                 {gamification.level.name}
               </p>
-              <span className="font-mono text-sm font-semibold text-indigo-600 tabular-nums dark:text-indigo-400">
+              <span className="font-mono text-sm font-semibold text-indigo-700 tabular-nums dark:text-indigo-400">
                 {gamification.totalXp} XP
               </span>
             </div>
@@ -254,7 +263,7 @@ export function DashboardView({
                 style={{ width: `${gamification.level.progressPercent}%` }}
               />
             </div>
-            <p className="mt-2 text-xs text-slate-500 tabular-nums dark:text-slate-400">
+            <p className="mt-2 text-xs text-slate-600 tabular-nums dark:text-slate-400">
               {gamification.level.nextLevelName
                 ? `${gamification.level.xpNeededForNext} XP to ${gamification.level.nextLevelName}`
                 : 'Maximum Grandmaster tier reached'}
@@ -263,28 +272,28 @@ export function DashboardView({
 
           {/* Learning Streak KPI */}
           <div className="relative rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
               <span className="text-sm font-medium">Activity Streak</span>
               <button
                 type="button"
                 onClick={() => setShowStreakInfo((v) => !v)}
                 aria-expanded={showStreakInfo}
                 aria-label="How learning streaks work"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               >
                 <HelpCircle className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             <div className="mt-3 flex items-center gap-2">
-              <Flame className="h-6 w-6 text-amber-500" aria-hidden="true" />
+              <Flame className="h-6 w-6 text-amber-600 dark:text-amber-400" aria-hidden="true" />
               <p className="font-mono text-3xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                 {gamification.streakDays}
-                <span className="ml-1.5 font-sans text-sm font-normal text-slate-500 dark:text-slate-400">
+                <span className="ml-1.5 font-sans text-sm font-normal text-slate-600 dark:text-slate-400">
                   {gamification.streakDays === 1 ? 'day' : 'days'}
                 </span>
               </p>
             </div>
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
               {showStreakInfo
                 ? 'Counts consecutive calendar days with a completed or booked SkillSwap session.'
                 : 'Consecutive days of real learning or teaching activity.'}
@@ -293,22 +302,22 @@ export function DashboardView({
 
           {/* Active Bookings Quota KPI */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
               <span className="text-sm font-medium">Active Bookings</span>
               <CalendarClock className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             </div>
             <p className="mt-3 font-mono text-3xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
               {gamification.stats.activeBookingsCount}
-              <span className="text-lg text-slate-400 dark:text-slate-500">
+              <span className="text-lg text-slate-600 dark:text-slate-400">
                 /{MAX_ACTIVE_BOOKINGS}
               </span>
             </p>
-            <div className="mt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-2 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
               <span>{gamification.stats.totalCompletedSessions} completed total</span>
               <button
                 type="button"
                 onClick={() => onNavigate('sessions')}
-                className="font-medium text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
+                className="-my-1 -mr-1.5 rounded-md px-1.5 py-1 font-medium text-indigo-700 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
               >
                 View all
               </button>
@@ -341,7 +350,7 @@ export function DashboardView({
               type="button"
               onClick={onDismissOnboarding}
               aria-label="Dismiss getting started guide"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-indigo-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-indigo-900/50 dark:hover:text-slate-100"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-indigo-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-indigo-900/50 dark:hover:text-slate-100"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -355,19 +364,19 @@ export function DashboardView({
                 <div className="flex items-start gap-2.5">
                   {item.done ? (
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400"
                       aria-hidden="true"
                     />
                   ) : (
                     <Circle
-                      className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-slate-500"
                       aria-hidden="true"
                     />
                   )}
                   <span
                     className={`text-sm ${
                       item.done
-                        ? 'text-slate-500 line-through dark:text-slate-400'
+                        ? 'text-slate-600 line-through dark:text-slate-400'
                         : 'font-medium text-slate-800 dark:text-slate-200'
                     }`}
                   >
@@ -377,7 +386,7 @@ export function DashboardView({
                 <button
                   type="button"
                   onClick={() => onNavigate(item.target)}
-                  className="mt-3 self-start text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                  className="mt-2 self-start rounded-md py-1 text-xs font-semibold text-indigo-700 hover:underline dark:text-indigo-400"
                 >
                   {item.actionLabel} →
                 </button>
@@ -402,14 +411,14 @@ export function DashboardView({
               >
                 Your Schedule & Action Items
               </h2>
-              <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
                 Upcoming learning bookings and teaching sessions ready to complete
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('sessions')}
-              className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
+              className="-my-1 -mr-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
             >
               Manage sessions
             </button>
@@ -423,7 +432,7 @@ export function DashboardView({
                 className="flex flex-col justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 sm:flex-row sm:items-center dark:border-emerald-900/60 dark:bg-emerald-950/20"
               >
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-700 dark:text-emerald-300">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-800 dark:text-emerald-300">
                     <span className="font-semibold">Ready to Complete (Teaching)</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono">{booking.id}</span>
@@ -433,7 +442,7 @@ export function DashboardView({
                   <p className="mt-1 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {booking.skillTitle}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-700 dark:text-slate-300">
                     Learner: {booking.learnerName} · Earn +{formatCreditCount(booking.creditCost)} &
                     +75 XP
                   </p>
@@ -441,7 +450,7 @@ export function DashboardView({
                 <button
                   type="button"
                   onClick={() => onCompleteSession(booking.id)}
-                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-10 items-center justify-center rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap shrink-0"
                 >
                   Mark Completed
                 </button>
@@ -495,8 +504,8 @@ export function DashboardView({
                     className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center"
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                        <span className="font-mono text-indigo-600 dark:text-indigo-400">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+                        <span className="font-mono text-indigo-700 dark:text-indigo-400">
                           {booking.id}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -509,10 +518,12 @@ export function DashboardView({
                       </p>
                     </div>
                     <div className="flex items-center gap-2 text-xs text-slate-600 tabular-nums sm:text-right dark:text-slate-300">
-                      <Clock className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                      <Clock className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
                       <div>
-                        <p className="font-medium">{formatSessionDate(booking.startTime)}</p>
-                        <p className="text-slate-500 dark:text-slate-400">
+                        <p className="font-medium text-slate-800 dark:text-slate-200">
+                          {formatSessionDate(booking.startTime)}
+                        </p>
+                        <p className="text-slate-600 dark:text-slate-400">
                           {formatSessionTimeRange(booking.startTime, booking.endTime)}
                         </p>
                       </div>
@@ -537,14 +548,14 @@ export function DashboardView({
               >
                 Learning Progress
               </h2>
-              <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
                 Real metrics from completed sessions
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('achievements')}
-              className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
+              className="-my-1 -mr-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-400 whitespace-nowrap shrink-0"
             >
               Badges
             </button>
@@ -552,7 +563,7 @@ export function DashboardView({
 
           <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5">
             <div>
-              <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Skills Learned
               </dt>
               <dd className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
@@ -560,7 +571,7 @@ export function DashboardView({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Sessions Completed
               </dt>
               <dd className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
@@ -568,7 +579,7 @@ export function DashboardView({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Teaching Hours
               </dt>
               <dd className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
@@ -576,7 +587,7 @@ export function DashboardView({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Learning Hours
               </dt>
               <dd className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums dark:text-slate-100">
@@ -584,18 +595,18 @@ export function DashboardView({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Credits Earned
               </dt>
-              <dd className="mt-1 font-mono text-2xl font-semibold text-emerald-600 tabular-nums dark:text-emerald-400">
+              <dd className="mt-1 font-mono text-2xl font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
                 +{gamification.stats.creditsEarned}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Achievements
               </dt>
-              <dd className="mt-1 font-mono text-2xl font-semibold text-indigo-600 tabular-nums dark:text-indigo-400">
+              <dd className="mt-1 font-mono text-2xl font-semibold text-indigo-700 tabular-nums dark:text-indigo-400">
                 {gamification.unlockedCount}/{gamification.achievements.length}
               </dd>
             </div>
@@ -607,7 +618,7 @@ export function DashboardView({
               <Award className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
               <span>How XP is earned</span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               +50 XP per completed learning session · +75 XP per completed teaching session · +25 XP
               per 4–5★ mentor rating · +10 XP for submitting feedback.
             </p>

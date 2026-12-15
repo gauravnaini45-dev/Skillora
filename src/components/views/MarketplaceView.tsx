@@ -610,11 +610,11 @@ export function MarketplaceView({
                         </div>
                         <div className="text-right text-xs font-medium">
                           {slot.isBooked ? (
-                            <span className="text-rose-600 dark:text-rose-400">Booked</span>
+                            <span className="text-rose-700 dark:text-rose-400">Booked</span>
                           ) : isPast ? (
-                            <span className="text-slate-400">Past</span>
+                            <span className="text-slate-600 dark:text-slate-400">Past</span>
                           ) : overlaps ? (
-                            <span className="text-amber-600 dark:text-amber-400">
+                            <span className="text-amber-700 dark:text-amber-400">
                               Time conflict
                             </span>
                           ) : (

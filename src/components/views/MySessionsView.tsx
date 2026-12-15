@@ -303,8 +303,8 @@ export function MySessionsView({
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">Credits Refunded</dt>
-                <dd className="mt-0.5 font-mono font-semibold text-emerald-600 tabular-nums dark:text-emerald-400">
+                <dt className="text-xs text-slate-600 dark:text-slate-400">Credits Refunded</dt>
+                <dd className="mt-0.5 font-mono font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
                   +{formatCreditCount(cancelPreview.refundCredits)}
                 </dd>
               </div>

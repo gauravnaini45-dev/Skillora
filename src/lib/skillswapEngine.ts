@@ -1101,3 +1101,118 @@ export function switchActiveMember(state: SkillSwapState, memberId: string): Ski
     activeMemberId: memberId,
   };
 }
+
+export interface RecommendedOffer {
+  offer: SkillOffer;
+  reason: string;
+  matchedCategory: SkillCategory;
+}
+
+/**
+ * OPTIONAL ENHANCEMENT: Suggest open peer skill offers based on categories
+ * the member has booked before (excludes own offers, fully booked offers,
+ * and offers the member already holds an active booking for).
+ */
+export function getRecommendedOffers(
+  state: SkillSwapState,
+  memberId: string,
+  now: Date = new Date(),
+  limit = 3
+): RecommendedOffer[] {
+  const memberBookings = state.bookings.filter((b) => b.learnerId === memberId);
+  if (memberBookings.length === 0) return [];
+
+  const categoryWeights = new Map<SkillCategory, number>();
+  const activeOfferIds = new Set<string>();
+  for (const b of memberBookings) {
+    categoryWeights.set(b.category, (categoryWeights.get(b.category) ?? 0) + 1);
+    if (b.status === 'Booked') {
+      activeOfferIds.add(b.offerId);
+    }
+  }
+
+  const candidates = state.offers
+    .filter((offer) => {
+      if (offer.mentorId === memberId) return false;
+      if (activeOfferIds.has(offer.id)) return false;
+      if (!categoryWeights.has(offer.category)) return false;
+      return getAvailableSlots(offer, now).length > 0;
+    })
+    .sort((a, b) => {
+      const wDiff = (categoryWeights.get(b.category) ?? 0) - (categoryWeights.get(a.category) ?? 0);
+      if (wDiff !== 0) return wDiff;
+      if (b.averageRating !== a.averageRating) return b.averageRating - a.averageRating;
+      return a.creditCost - b.creditCost;
+    });
+
+  return candidates.slice(0, limit).map((offer) => ({
+    offer,
+    matchedCategory: offer.category,
+    reason: `Because you booked ${offer.category}`,
+  }));
+}
+
+function escapeCsvCell(value: string | number): string {
+  const str = String(value);
+  // Prevent CSV formula injection in spreadsheet apps
+  const neutralized = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  if (/[",\n\r]/.test(neutralized)) {
+    return `"${neutralized.replace(/"/g, '""')}"`;
+  }
+  return neutralized;
+}
+
+/**
+ * OPTIONAL ENHANCEMENT: Export a member's complete reconciled credit ledger as CSV.
+ */
+export function generateWalletCsv(wallet: WalletSummary, memberName: string): string {
+  const headers = [
+    'Date (ISO)',
+    'Transaction ID',
+    'Member',
+    'Type',
+    'Booking ID',
+    'Related Session',
+    'Description',
+    'Credits',
+  ];
+
+  const rows: (string | number)[][] = [
+    [
+      '',
+      'STARTING-BALANCE',
+      memberName,
+      'Starting Credits',
+      '',
+      'New Member Credit Grant',
+      'Initial starting allocation',
+      wallet.startingCredits,
+    ],
+    ...wallet.transactions
+      .slice()
+      .reverse()
+      .map((tx) => [
+        tx.date,
+        tx.id,
+        memberName,
+        tx.type,
+        tx.bookingId,
+        tx.sessionTitle,
+        tx.description,
+        tx.amount,
+      ]),
+    [
+      new Date().toISOString(),
+      'CURRENT-BALANCE',
+      memberName,
+      'Reconciled Balance',
+      '',
+      'Verified Ledger Total',
+      `10 starting + ${wallet.totalEarned} earned + ${wallet.totalRefunded} refunded - ${wallet.totalSpent} spent`,
+      wallet.balance,
+    ],
+  ];
+
+  return [headers, ...rows].map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+}
+

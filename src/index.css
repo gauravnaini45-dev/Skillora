@@ -36,6 +36,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes confetti-pop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -100px), 0) scale(1) rotate(var(--rot, 120deg));
+  }
+}
+
+.confetti-particle {
+  animation: confetti-pop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

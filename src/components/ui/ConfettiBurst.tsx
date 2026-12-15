@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
 
 interface ConfettiBurstProps {
   triggerKey: number;
@@ -29,7 +28,7 @@ export function ConfettiBurst({ triggerKey }: ConfettiBurstProps) {
       return;
     }
     setVisible(true);
-    const timer = window.setTimeout(() => setVisible(false), 1100);
+    const timer = window.setTimeout(() => setVisible(false), 1050);
     return () => window.clearTimeout(timer);
   }, [triggerKey]);
 
@@ -42,23 +41,17 @@ export function ConfettiBurst({ triggerKey }: ConfettiBurstProps) {
     >
       <div className="relative h-48 w-80">
         {PARTICLES.map((p, idx) => (
-          <motion.span
+          <span
             key={`${triggerKey}-${idx}`}
-            initial={{ opacity: 1, x: 160, y: 120, scale: 0.4, rotate: 0 }}
-            animate={{
-              opacity: [1, 1, 0],
-              x: 160 + p.x,
-              y: 120 + p.y + 40,
-              scale: 1,
-              rotate: p.rot,
-            }}
-            transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
             style={{
               backgroundColor: p.color,
               width: p.size,
               height: p.size,
+              ['--tx' as string]: `${p.x}px`,
+              ['--ty' as string]: `${p.y + 40}px`,
+              ['--rot' as string]: `${p.rot}deg`,
             }}
-            className="absolute block rounded-xs"
+            className="confetti-particle absolute top-[120px] left-[160px] block rounded-xs"
           />
         ))}
       </div>
