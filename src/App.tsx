@@ -181,19 +181,12 @@ export default function App() {
     saveThemePreference(theme);
   }, [theme]);
 
-  // Sync unique page title & canonical URL per section for SEO
+  // Sync unique page title per section for SEO while preserving static production canonical URL
   useEffect(() => {
     const nav = NAV_ITEMS.find((n) => n.id === activeNav);
     if (nav) {
       document.title = nav.pageTitle;
     }
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', window.location.origin + window.location.pathname);
   }, [activeNav]);
 
   const activeMember = useMemo(

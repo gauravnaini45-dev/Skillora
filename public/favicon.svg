@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SkillSwap">
+  <rect width="64" height="64" rx="16" fill="#4f46e5" />
+  <path
+    d="M17 22.5C17 20.567 18.567 19 20.5 19H29C30.657 19 32 20.343 32 22V45C32 43.343 30.657 42 29 42H20.5C18.567 42 17 40.433 17 38.5V22.5Z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M47 22.5C47 20.567 45.433 19 43.5 19H35C33.343 19 32 20.343 32 22V45C32 43.343 33.343 42 35 42H43.5C45.433 42 47 40.433 47 38.5V22.5Z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M23 13L29 13M26.5 10.5L29 13L26.5 15.5"
+    fill="none"
+    stroke="#c7d2fe"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M41 51L35 51M37.5 48.5L35 51L37.5 53.5"
+    fill="none"
+    stroke="#c7d2fe"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
