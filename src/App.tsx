@@ -439,7 +439,7 @@ export default function App() {
   const renderSidebarNav = () => (
     <div className="flex h-full flex-col justify-between">
       <div>
-        {/* Brand Wordmark */}
+        {/* Brand Wordmark & Roll No. in Sidebar Menubar */}
         <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
           <button
             type="button"
@@ -461,6 +461,11 @@ export default function App() {
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
+        </div>
+        <div className="border-b border-slate-200 px-5 py-2 dark:border-slate-800">
+          <p className="font-mono text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap dark:text-slate-400">
+            Roll No. 2601030072
+          </p>
         </div>
 
         {/* Navigation List */}
@@ -578,8 +583,8 @@ export default function App() {
         <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
           {/* Top Workspace Bar — Compact 56px height (well under 15% mobile sticky cap) */}
           <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
-            {/* Left Zone: Mobile Trigger + Breadcrumb */}
-            <div className="flex min-w-0 items-center gap-3">
+            {/* Left Zone: Mobile Trigger + Breadcrumb + Roll No. */}
+            <div className="flex min-w-0 items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -590,6 +595,12 @@ export default function App() {
               </button>
               <span className="truncate text-sm font-semibold text-slate-900 whitespace-nowrap dark:text-slate-100">
                 {currentNavItem.label}
+              </span>
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+                ·
+              </span>
+              <span className="font-mono text-xs font-semibold text-indigo-700 tabular-nums whitespace-nowrap shrink-0 dark:text-indigo-300">
+                Roll No. 2601030072
               </span>
             </div>
 
