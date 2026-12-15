@@ -27,6 +27,38 @@ export default defineConfig(() => {
           }
         },
       },
+      // Inline the compact compiled stylesheet into dist/index.html so first paint
+      // happens in 1 RTT with zero render-blocking CSS requests on mobile 4G.
+      {
+        name: 'inline-entry-css',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const htmlPath = path.join(distDir, 'index.html');
+          if (!fs.existsSync(htmlPath)) {
+            return;
+          }
+          let html = fs.readFileSync(htmlPath, 'utf8');
+          const cssLinkRe =
+            /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g;
+          let replaced = false;
+          html = html.replace(cssLinkRe, (match, href: string) => {
+            const cssPath = path.join(distDir, href.replace(/^\//, ''));
+            if (!fs.existsSync(cssPath)) {
+              return match;
+            }
+            const cssContent = fs.readFileSync(cssPath, 'utf8');
+            replaced = true;
+            return `<style>${cssContent}</style>`;
+          });
+          if (replaced) {
+            fs.writeFileSync(htmlPath, html, 'utf8');
+          }
+        },
+      },
     ],
     resolve: {
       alias: {

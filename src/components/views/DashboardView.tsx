@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import heroJpg from '../../assets/images/hero_skillswap_campus_1797325613617.jpg';
 import heroWebp from '../../assets/images/hero_skillswap_campus_1797325613617.webp';
+import heroMobileWebp from '../../assets/images/hero_skillswap_campus_mobile.webp';
 import { MAX_ACTIVE_BOOKINGS } from '../../data/seedData';
 import {
   formatCreditCount,
@@ -174,13 +175,16 @@ export function DashboardView({
         <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 lg:col-span-5 dark:border-slate-800">
           {!heroImgFailed ? (
             <picture>
-              <source type="image/webp" srcSet={heroWebp} />
+              <source
+                type="image/webp"
+                srcSet={`${heroMobileWebp} 480w, ${heroWebp} 760w`}
+                sizes="(max-width: 1023px) 92vw, 440px"
+              />
               <img
                 src={heroJpg}
                 alt="University students collaborating around a laptop and notebooks during a SkillSwap peer mentoring session"
-                width={880}
-                height={491}
-                fetchPriority="high"
+                width={760}
+                height={424}
                 decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}

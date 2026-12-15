@@ -163,9 +163,24 @@ export default function App() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  // Persist state to LocalStorage on every change
+  // Persist state to LocalStorage asynchronously only after mutations (avoids blocking initial mount TBT)
+  const hasMountedStateRef = useRef(false);
   useEffect(() => {
-    saveSkillSwapState(state);
+    if (!hasMountedStateRef.current) {
+      hasMountedStateRef.current = true;
+      return;
+    }
+    const persist = () => saveSkillSwapState(state);
+    const win = window as Window & {
+      requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(persist, { timeout: 1000 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = globalThis.setTimeout(persist, 0);
+    return () => globalThis.clearTimeout(timer);
   }, [state]);
 
   // Apply dark mode class cleanly on <html>
@@ -235,12 +250,13 @@ export default function App() {
   }, [gamification.achievements, activeMember.id, pushToast]);
 
   const memberBalances = useMemo(() => {
+    if (activeNav !== 'settings') return {};
     const map: Record<string, number> = {};
     for (const m of selectableDemoMembers) {
       map[m.id] = getMemberBalance(state, m.id);
     }
     return map;
-  }, [state, selectableDemoMembers]);
+  }, [activeNav, state, selectableDemoMembers]);
 
   const myLearnerBookings = useMemo(
     () => state.bookings.filter((b) => b.learnerId === activeMember.id),
@@ -252,15 +268,14 @@ export default function App() {
     [state, activeMember.id]
   );
 
-  const allMemberActiveSchedule = useMemo(
-    () =>
-      state.bookings.filter(
-        (b) =>
-          b.status === 'Booked' &&
-          (b.learnerId === activeMember.id || b.mentorId === activeMember.id)
-      ),
-    [state.bookings, activeMember.id]
-  );
+  const allMemberActiveSchedule = useMemo(() => {
+    if (activeNav !== 'marketplace') return [];
+    return state.bookings.filter(
+      (b) =>
+        b.status === 'Booked' &&
+        (b.learnerId === activeMember.id || b.mentorId === activeMember.id)
+    );
+  }, [activeNav, state.bookings, activeMember.id]);
 
   const mentorBookings = useMemo(
     () => state.bookings.filter((b) => b.mentorId === activeMember.id),
@@ -280,13 +295,19 @@ export default function App() {
     [myLearnerBookings]
   );
 
-  const myOffers = useMemo(
-    () => state.offers.filter((o) => o.mentorId === activeMember.id),
-    [state.offers, activeMember.id]
-  );
+  const myOffers = useMemo(() => {
+    if (activeNav !== 'mentor-desk') return [];
+    return state.offers.filter((o) => o.mentorId === activeMember.id);
+  }, [activeNav, state.offers, activeMember.id]);
 
-  const topMentors = useMemo(() => getLeaderboard(state, 'mentors'), [state]);
-  const topLearners = useMemo(() => getLeaderboard(state, 'learners'), [state]);
+  const topMentors = useMemo(
+    () => (activeNav === 'leaderboard' ? getLeaderboard(state, 'mentors') : []),
+    [activeNav, state]
+  );
+  const topLearners = useMemo(
+    () => (activeNav === 'leaderboard' ? getLeaderboard(state, 'learners') : []),
+    [activeNav, state]
+  );
 
   // Centralized Action Handlers
   const handleNavigate = useCallback((section: NavSection) => {
