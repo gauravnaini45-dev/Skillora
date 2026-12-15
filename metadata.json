@@ -1,0 +1,8 @@
+{
+  "name": "SkillSwap — Teach One Hour. Learn One Hour.",
+  "description": "A gamified peer-to-peer skill exchange platform where students teach skills to earn time credits and book sessions to learn from peers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
